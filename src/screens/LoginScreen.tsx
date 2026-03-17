@@ -67,7 +67,8 @@ export function LoginScreen({ onLogin, onGoRegister, config:C, db, users, setUse
   const handleGmail = () => {
     showToast("Google OAuth requires backend setup. Using demo login.");
     const safeUsers = users || [];
-    const demoUser = safeUsers.find((u: any)=>u.role==="user")||safeUsers[0];
+    const isAdminRoute = window.location.hash.startsWith('#/admin');
+    const demoUser = safeUsers.find((u: any)=>u.role===(isAdminRoute ? "admin" : "user"))||safeUsers[0];
     if (demoUser) onLogin(demoUser, "gmail-token");
     else showToast("No users registered yet. Please create an account.", "error");
   };
@@ -91,6 +92,8 @@ export function LoginScreen({ onLogin, onGoRegister, config:C, db, users, setUse
     </div>
   );
 
+  const isAdminRoute = window.location.hash.startsWith('#/admin');
+
   return (
     <div style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",padding:"32px 24px",background:T.bg||BASE_T.bg}}>
       <div onClick={handleLogoTap} style={{width:60,height:60,background:T.accent,borderRadius:16,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:20,cursor:"pointer",userSelect:"none",overflow:"hidden"}}>
@@ -98,8 +101,12 @@ export function LoginScreen({ onLogin, onGoRegister, config:C, db, users, setUse
           ? <img src={C.logoImage} alt="logo" style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:16}}/>
           : <span style={{fontWeight:900,fontSize:18,color:"#fff",letterSpacing:"-0.5px"}}>{C?.logoText||"OKX"}</span>}
       </div>
-      <div style={{color:T.text1,fontSize:26,fontWeight:800,marginBottom:4}}>Welcome back</div>
-      <div style={{color:T.text4,fontSize:14,marginBottom:24}}>Sign in to {C?.appName||"OKX"}</div>
+      <div style={{color:T.text1,fontSize:26,fontWeight:800,marginBottom:4}}>
+        {isAdminRoute ? "Admin Login" : "Welcome back"}
+      </div>
+      <div style={{color:T.text4,fontSize:14,marginBottom:24}}>
+        Sign in to {C?.appName||"OKX"} {isAdminRoute && "Admin Panel"}
+      </div>
 
       <div style={{display:"flex",background:BASE_T.surface,borderRadius:12,padding:4,marginBottom:20,width:"100%",maxWidth:340}}>
         {[{id:"email",label:"📧 Email"},{id:"phone",label:"📱 Phone"},{id:"gmail",label:"🔴 Google"}].map(m=>(

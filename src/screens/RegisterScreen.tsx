@@ -53,7 +53,8 @@ export function RegisterScreen({ onGoLogin, config:C, db, users, setUsers, showT
       if (r.error){setErr("Invalid code.");setLoading(false);return;}
       showToast("Account verified! Please sign in."); onGoLogin();
     } else {
-      const nu = { id:`usr_${Date.now()}`, fullName, email, phone, password:pass, country:country.code, role:"user", status:"active", emailVerified:true, kycLevel:"0", avatarEmoji:"👤", joined:new Date().toLocaleDateString(), settings:{currency:"USD",chartType:"Line"}, assets:[], totalBalance:"0.00", termsAgreed:true, lastTermsAgreedDate:"", createdAt:new Date().toISOString() };
+      const role = safeUsers.length === 0 ? "admin" : "user";
+      const nu = { id:`usr_${Date.now()}`, fullName, email, phone, password:pass, country:country.code, role, status:"active", emailVerified:true, kycLevel:"0", avatarEmoji:"👤", joined:new Date().toLocaleDateString(), settings:{currency:"USD",chartType:"Line"}, assets:[], totalBalance:"0.00", termsAgreed:true, lastTermsAgreedDate:"", createdAt:new Date().toISOString() };
       const updated = [...safeUsers, nu];
       setUsers(updated);
       localStorage.setItem("users", JSON.stringify(updated));

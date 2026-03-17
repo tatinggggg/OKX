@@ -35,8 +35,8 @@ export function TradeScreen({ T, user }: any) {
           <span style={{color:BASE_T.text1,fontSize:22,fontWeight:700}}>${pair.price.toLocaleString()}</span>
           <span style={{color:pair.change>=0?BASE_T.profit:BASE_T.loss,fontSize:14,fontWeight:600,background:pair.change>=0?BASE_T.profitBg:BASE_T.lossBg,padding:"3px 10px",borderRadius:8}}>{pair.change>=0?"+":""}{pair.change}%</span>
         </div>
-        <div style={{height:100,marginTop:6}}>
-          <CoinChart data={chartData} chartType={chartType} up={pair.change>=0} height={100}/>
+        <div style={{height:180,marginTop:6}}>
+          <CoinChart data={chartData} chartType={chartType} up={pair.change>=0} height={180} interactive={true}/>
         </div>
       </div>
       <div style={{display:"flex"}}>

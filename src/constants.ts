@@ -131,10 +131,10 @@ export const DEFAULT_TERMS = `TERMS AND CONDITIONS\n\nLast Updated: January 1, 2
 
 export const DEFAULT_CONFIG = {
   appName:"OKX", logoText:"OKX", logoEmoji:"◈", logoImage:null,
-  primaryColor:"#5cb800", secondaryColor:"#0ea5e9",
+  primaryColor:"", secondaryColor:"#0ea5e9",
   bgColor:"#f2f3f7", cardBg:"#ffffff",
-  fontFamily:"'DM Sans',sans-serif",
-  btnRadius:"100px", cardRadius:"14px",
+  fontFamily:"'Inter',sans-serif",
+  btnRadius:"8px", cardRadius:"12px",
   announcement:"New: Earn up to 12% APY on USDT",
   showAnnouncement:true, showNews:true, showEarn:true, showFooter:true,
   footerText:"© 2025 OKX Exchange. All rights reserved.",
@@ -143,4 +143,5 @@ export const DEFAULT_CONFIG = {
   depositEnabled:true, withdrawEnabled:true, tradeEnabled:true,
   maintenanceMode:false, maintenanceMsg:"Scheduled maintenance.",
   termsVersion:"1.0",
+  isDark: true,
 };

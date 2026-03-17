@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { BASE_T, Inp, Btn, StatusBadge } from '../components/Shared';
+import { BASE_T, Inp, Btn, StatusBadge, Toggle } from '../components/Shared';
 import { CURRENCIES, CHART_TYPES, DEFAULT_TERMS } from '../constants';
 import { supabase } from '../lib/supabase';
 
@@ -111,6 +111,10 @@ export function ProfileScreen({ T, user, setUser, config:C, onLogout, users, set
         )}
         {tab==="settings"&&(
           <div>
+            <div style={{color:BASE_T.text4,fontSize:12,marginBottom:8,fontWeight:500}}>Appearance</div>
+            <div style={{marginBottom:16, background:T.cardBg||"#fff", borderRadius:12, border:`1px solid ${BASE_T.border}`, padding:"0 14px"}}>
+              <Toggle T={T} label="Dark Mode" sub="Switch between light and dark themes" val={local?.settings?.isDark||false} onChange={(v:boolean)=>setLocal({...local,settings:{...local.settings,isDark:v}})} />
+            </div>
             <div style={{color:BASE_T.text4,fontSize:12,marginBottom:8,fontWeight:500}}>Currency Display</div>
             <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:16}}>
               {CURRENCIES.map(c=><button key={c} onClick={()=>setLocal({...local,settings:{...local.settings,currency:c}})} style={{background:(local?.settings?.currency||"USD")===c?T.accent:T.cardBg||"#fff",border:`1.5px solid ${(local?.settings?.currency||"USD")===c?T.accent:BASE_T.border}`,borderRadius:100,padding:"6px 14px",color:(local?.settings?.currency||"USD")===c?"#fff":BASE_T.text2,fontSize:13,fontWeight:(local?.settings?.currency||"USD")===c?600:400,cursor:"pointer"}}>{c}</button>)}

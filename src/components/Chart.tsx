@@ -1,8 +1,8 @@
-import React from 'react';
-import { LineChart, Line, AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import React, { useState } from 'react';
+import { LineChart, Line, AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Brush } from "recharts";
 import { BASE_T } from './Shared';
 
-export function CoinChart({ data, chartType="Line", color="#5cb800", up, height=160 }: any) {
+export function CoinChart({ data, chartType="Line", color="#5cb800", up, height=160, interactive=false }: any) {
   const c = up ? BASE_T.profit : BASE_T.loss;
   const gradId = `grad_${color.replace("#","")}`;
   const fmt = (v: number) => v > 1000 ? `$${(v/1000).toFixed(1)}K` : v > 1 ? `$${v.toFixed(2)}` : `$${v.toFixed(4)}`;
@@ -12,8 +12,9 @@ export function CoinChart({ data, chartType="Line", color="#5cb800", up, height=
       <BarChart data={data} margin={{top:4,right:4,bottom:0,left:0}}>
         <XAxis dataKey="time" hide/>
         <YAxis hide domain={["auto","auto"]}/>
-        <Tooltip contentStyle={{ background:"#fff", border:`1px solid ${BASE_T.border}`, borderRadius:8, fontSize:11 }} formatter={(v: number)=>[fmt(v),"Price"]} labelStyle={{ color:BASE_T.text4, fontSize:10 }}/>
+        {interactive && <Tooltip contentStyle={{ background:"#fff", border:`1px solid ${BASE_T.border}`, borderRadius:8, fontSize:11 }} formatter={(v: number)=>[fmt(v),"Price"]} labelStyle={{ color:BASE_T.text4, fontSize:10 }}/>}
         <Bar dataKey="price" fill={c} radius={[2,2,0,0]} maxBarSize={8}/>
+        {interactive && <Brush dataKey="time" height={20} stroke={BASE_T.border} fill={BASE_T.layer2} travellerWidth={8} />}
       </BarChart>
     </ResponsiveContainer>
   );
@@ -30,11 +31,12 @@ export function CoinChart({ data, chartType="Line", color="#5cb800", up, height=
         </defs>
         <XAxis dataKey="time" hide/>
         <YAxis hide domain={["auto","auto"]}/>
-        <Tooltip contentStyle={{ background:"#fff", border:`1px solid ${BASE_T.border}`, borderRadius:8, fontSize:11 }} formatter={(v: number)=>[fmt(v),"Price"]} labelStyle={{ color:BASE_T.text4, fontSize:10 }}/>
+        {interactive && <Tooltip contentStyle={{ background:"#fff", border:`1px solid ${BASE_T.border}`, borderRadius:8, fontSize:11 }} formatter={(v: number)=>[fmt(v),"Price"]} labelStyle={{ color:BASE_T.text4, fontSize:10 }}/>}
         {chartType==="Area"
           ? <Area type="monotone" dataKey="price" stroke={c} fill={`url(#${gradId})`} strokeWidth={1.5} dot={false}/>
           : <Line type="monotone" dataKey="price" stroke={c} strokeWidth={1.5} dot={false} activeDot={{r:4,fill:c}}/>
         }
+        {interactive && <Brush dataKey="time" height={20} stroke={BASE_T.border} fill={BASE_T.layer2} travellerWidth={8} />}
       </ChartComp>
     </ResponsiveContainer>
   );

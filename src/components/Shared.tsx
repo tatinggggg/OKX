@@ -2,27 +2,27 @@ import React from 'react';
 import { LucideIcon } from 'lucide-react';
 
 export const BASE_T = {
-  bg:"#f2f3f7", layer1:"#ffffff", layer2:"#f8f8fb", surface:"#ededf2",
-  border:"#e2e2e8", border2:"#c8c8d0",
-  text1:"#0c0c0e", text2:"#1c1c20", text3:"#46464e",
-  text4:"#8a8a94", text5:"#b0b0b8", white:"#ffffff",
-  profit:"#16a34a", profitBg:"#f0fdf4",
-  loss:"#dc2626",  lossBg:"#fef2f2",
-  warn:"#d97706",  warnBg:"#fffbeb",
-  shadow:"0 1px 6px rgba(0,0,0,0.07)",
-  shadowMd:"0 4px 18px rgba(0,0,0,0.11)",
+  bg:"var(--bg)", layer1:"var(--layer1)", layer2:"var(--layer2)", surface:"var(--surface)",
+  border:"var(--border)", border2:"var(--border2)",
+  text1:"var(--text1)", text2:"var(--text2)", text3:"var(--text3)",
+  text4:"var(--text4)", text5:"var(--text5)", white:"#ffffff",
+  profit:"var(--profit)", profitBg:"var(--profitBg)",
+  loss:"var(--loss)",  lossBg:"var(--lossBg)",
+  warn:"var(--warn)",  warnBg:"var(--warnBg)",
+  shadow:"var(--shadow)",
+  shadowMd:"var(--shadowMd)",
   font:"'DM Sans','Helvetica Neue',Arial,sans-serif",
   fontMono:"'JetBrains Mono','Fira Code',monospace",
 };
 
 export const mkTheme = (cfg: any = {}) => ({
   ...BASE_T,
-  accent:   cfg.primaryColor   || "#5cb800",
+  accent:   (cfg.primaryColor === '#5cb800' || !cfg.primaryColor) ? "var(--accent)" : cfg.primaryColor,
   accent2:  cfg.secondaryColor || "#0ea5e9",
-  cardBg:   cfg.cardBg         || "#ffffff",
-  btnRadius:cfg.btnRadius      || "100px",
-  cardRadius:cfg.cardRadius    || "14px",
-  fontFamily:cfg.fontFamily    || "'DM Sans','Helvetica Neue',Arial,sans-serif",
+  cardBg:   cfg.cardBg         || "var(--layer1)",
+  btnRadius:(cfg.btnRadius === '100px' ? '8px' : cfg.btnRadius) || "8px",
+  cardRadius:(cfg.cardRadius === '14px' ? '12px' : cfg.cardRadius) || "12px",
+  fontFamily:(cfg.fontFamily === "'DM Sans',sans-serif" ? "'Inter',sans-serif" : cfg.fontFamily) || "'Inter',sans-serif",
 });
 
 export const Divider = ({mx=0}: {mx?: number}) => <div style={{height:1,background:BASE_T.border,margin:`4px ${mx}px`}}/>;

@@ -43,6 +43,9 @@ export default function App() {
 
   useEffect(() => {
     const loadData = async () => {
+      const localUsers = localStorage.getItem("users");
+      if (localUsers) setUsers(JSON.parse(localUsers));
+
       if (!supabase) return;
       try {
         const { data: { session } } = await supabase.auth.getSession();
@@ -91,10 +94,45 @@ export default function App() {
     }
   }, [user]);
 
+  const isDark = user?.settings?.isDark ?? config.isDark ?? false;
+
+  const themeCSS = `
+    :root {
+      --bg: ${isDark ? "#000000" : "#f2f3f7"};
+      --layer1: ${isDark ? "#121212" : "#ffffff"};
+      --layer2: ${isDark ? "#1e1e1e" : "#f8f8fb"};
+      --surface: ${isDark ? "#1e1e1e" : "#ededf2"};
+      --border: ${isDark ? "#333333" : "#e2e2e8"};
+      --border2: ${isDark ? "#444444" : "#c8c8d0"};
+      --text1: ${isDark ? "#ffffff" : "#0c0c0e"};
+      --text2: ${isDark ? "#e0e0e0" : "#1c1c20"};
+      --text3: ${isDark ? "#a0a0a0" : "#46464e"};
+      --text4: ${isDark ? "#8a8a94" : "#8a8a94"};
+      --text5: ${isDark ? "#666666" : "#b0b0b8"};
+      --profit: #00C087;
+      --profitBg: ${isDark ? "rgba(0,192,135,0.15)" : "#f0fdf4"};
+      --loss: #FF5353;
+      --lossBg: ${isDark ? "rgba(255,83,83,0.15)" : "#fef2f2"};
+      --warn: #d97706;
+      --warnBg: ${isDark ? "rgba(217,119,6,0.15)" : "#fffbeb"};
+      --shadow: ${isDark ? "0 1px 6px rgba(0,0,0,0.5)" : "0 1px 6px rgba(0,0,0,0.07)"};
+      --shadowMd: ${isDark ? "0 4px 18px rgba(0,0,0,0.5)" : "0 4px 18px rgba(0,0,0,0.11)"};
+      --accent: ${config.primaryColor || (isDark ? "#FFFFFF" : "#000000")};
+    }
+    * {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+  `;
+
   const T = mkTheme(config);
 
   if (config.maintenanceMode && user?.role !== 'admin') {
-    return <BlockedScreen T={T} msg="System Maintenance" sub="We'll be back shortly." />;
+    return (
+      <>
+        <style>{themeCSS}</style>
+        <BlockedScreen T={T} msg="System Maintenance" sub="We'll be back shortly." />
+      </>
+    );
   }
 
   if (user?.status === 'frozen') return <BlockedScreen T={T} msg="Account Frozen" sub="Contact support for assistance." />;
@@ -102,11 +140,24 @@ export default function App() {
   if (user?.status === 'suspended') return <BlockedScreen T={T} msg="Account Suspended" sub="Access denied due to policy violation." />;
 
   const renderRoute = () => {
-    if (route === '#/login') return <LoginScreen T={T} onLogin={(u: any) => { setUser(u); window.location.hash = `#/user/${u.id}/home`; }} onGoRegister={() => window.location.hash = '#/register'} config={config} db={supabase} users={users} setUsers={setUsers} showToast={showToast} />;
+    const handleLogin = (u: any) => {
+      setUser(u);
+      if (u.role === 'admin') {
+        window.location.hash = '#/admin';
+      } else {
+        window.location.hash = `#/user/${u.id}/home`;
+      }
+    };
+
+    if (route === '#/login') return <LoginScreen T={T} onLogin={handleLogin} onGoRegister={() => window.location.hash = '#/register'} config={config} db={supabase} users={users} setUsers={setUsers} showToast={showToast} />;
     if (route === '#/register') return <RegisterScreen T={T} onGoLogin={() => window.location.hash = '#/login'} config={config} db={supabase} users={users} setUsers={setUsers} showToast={showToast} />;
     
-    if (route.startsWith('#/admin') && user?.role === 'admin') {
-      return <AdminPanel T={T} user={user} users={users} setUsers={setUsers} config={config} setConfig={setConfig} terms={terms} setTerms={setTerms} news={news} setNews={setNews} showToast={showToast} />;
+    if (route.startsWith('#/admin')) {
+      if (user?.role === 'admin') {
+        return <AdminPanel T={T} user={user} users={users} setUsers={setUsers} config={config} setConfig={setConfig} terms={terms} setTerms={setTerms} news={news} setNews={setNews} showToast={showToast} onClose={() => window.location.hash = `#/user/${user.id}/home`} />;
+      } else {
+        return <LoginScreen T={T} onLogin={handleLogin} onGoRegister={() => window.location.hash = '#/register'} config={config} db={supabase} users={users} setUsers={setUsers} showToast={showToast} />;
+      }
     }
 
     if (route.startsWith('#/user/')) {
@@ -136,11 +187,12 @@ export default function App() {
       );
     }
 
-    return <LoginScreen T={T} onLogin={(u: any) => { setUser(u); window.location.hash = `#/user/${u.id}/home`; }} onGoRegister={() => window.location.hash = '#/register'} config={config} db={supabase} users={users} setUsers={setUsers} showToast={showToast} />;
+    return <LoginScreen T={T} onLogin={handleLogin} onGoRegister={() => window.location.hash = '#/register'} config={config} db={supabase} users={users} setUsers={setUsers} showToast={showToast} />;
   };
 
   return (
     <div style={{maxWidth:480,margin:"0 auto",height:"100vh",background:BASE_T.bg,position:"relative",boxShadow:"0 0 40px rgba(0,0,0,0.1)"}}>
+      <style>{themeCSS}</style>
       {renderRoute()}
     </div>
   );

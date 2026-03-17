@@ -8,6 +8,7 @@ export function P2PScreen({ T, user }: any) {
   const [currency, setCurrency] = useState("PHP");
   const [payMethod, setPayMethod] = useState("All");
   const [amount, setAmount] = useState("");
+  const [amountFilter, setAmountFilter] = useState("");
   const [selectedM, setSelectedM] = useState<any>(null);
   const [orderStep, setOrderStep] = useState(0);
   const [q, setQ]           = useState("");
@@ -28,6 +29,7 @@ export function P2PScreen({ T, user }: any) {
   const merchants = P2P_MERCHANTS
     .filter(m => payMethod==="All" || m.payMethods.includes(payMethod))
     .filter(m => m.name.toLowerCase().includes(q.toLowerCase()))
+    .filter(m => amountFilter ? (parseFloat(amountFilter) >= m.minOrder && parseFloat(amountFilter) <= m.maxOrder) : true)
     .map(m => {
       const base = getMarketPrice(asset);
       const rate = side==="buy"
@@ -95,6 +97,7 @@ export function P2PScreen({ T, user }: any) {
                 ))}
               </div>
               {side==="buy"&&<div style={{background:BASE_T.warnBg,border:`1px solid ${BASE_T.warn}44`,borderRadius:10,padding:"12px 14px",marginBottom:16}}><div style={{color:BASE_T.warn,fontSize:13,fontWeight:600,marginBottom:4}}>⚠ Payment Instructions</div><div style={{color:BASE_T.text3,fontSize:13,lineHeight:1.6}}>Transfer exactly <strong>{amount} {currency}</strong> to the merchant using <strong>{selectedM.payMethods[0]}</strong>. Do NOT include any crypto-related text in the payment note.</div></div>}
+              {side==="sell"&&<div style={{background:BASE_T.surface,border:`1px solid ${BASE_T.border}`,borderRadius:10,padding:"12px 14px",marginBottom:16}}><div style={{color:BASE_T.text1,fontSize:13,fontWeight:600,marginBottom:4}}>Receive Payment To</div><div style={{color:BASE_T.text3,fontSize:13,lineHeight:1.6}}>The buyer will transfer <strong>{amount} {currency}</strong> to your default <strong>{selectedM.payMethods[0]}</strong> account.</div></div>}
               <Btn T={T} onClick={()=>{setLoading(true);setTimeout(()=>{setLoading(false);setOrderStep(3);},1500);}} full size="lg" disabled={loading}>{loading?"Processing…":side==="buy"?"I've Sent Payment":"Confirm Sell Order"}</Btn>
             </div>
           )}
@@ -143,8 +146,11 @@ export function P2PScreen({ T, user }: any) {
           <span style={{color:BASE_T.text3,fontSize:13}}>Market: 1 {asset} ≈</span>
           <span style={{color:T.accent,fontSize:16,fontWeight:700}}>{getMarketPrice(asset).toLocaleString()} {currency}</span>
         </div>
-        {/* Search */}
-        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search merchant…" style={{width:"100%",background:T.cardBg||"#fff",border:`1.5px solid ${BASE_T.border}`,borderRadius:10,padding:"10px 14px",color:BASE_T.text1,fontSize:13,outline:"none",boxSizing:"border-box",marginBottom:8}}/>
+        {/* Search & Filter */}
+        <div style={{display:"flex",gap:8,marginBottom:8}}>
+          <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search merchant…" style={{flex:1,background:T.cardBg||"#fff",border:`1.5px solid ${BASE_T.border}`,borderRadius:10,padding:"10px 14px",color:BASE_T.text1,fontSize:13,outline:"none",boxSizing:"border-box"}}/>
+          <input value={amountFilter} onChange={e=>setAmountFilter(e.target.value)} placeholder="Amount…" type="number" style={{width:100,background:T.cardBg||"#fff",border:`1.5px solid ${BASE_T.border}`,borderRadius:10,padding:"10px 14px",color:BASE_T.text1,fontSize:13,outline:"none",boxSizing:"border-box"}}/>
+        </div>
         {/* Payment method filter */}
         <div style={{display:"flex",gap:6,paddingBottom:10,overflowX:"auto"}}>
           {["All",...ALL_METHODS].map(m=>(

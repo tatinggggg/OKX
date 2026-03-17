@@ -36,7 +36,7 @@ export function MarketsScreen({ T, user, onCoinSelect }: any) {
               </div>
               <span style={{color:BASE_T.text4,fontSize:11}}>{chartType}</span>
             </div>
-            <CoinChart data={chartData} chartType={chartType} color={selected.color} up={selected.change>=0} height={180}/>
+            <CoinChart data={chartData} chartType={chartType} color={selected.color} up={selected.change>=0} height={180} interactive={true}/>
           </div>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginTop:12}}>
             {[["24h High",`$${(selected.price*1.035).toFixed(selected.price>100?2:4)}`],["24h Low",`$${(selected.price*0.965).toFixed(selected.price>100?2:4)}`],["Volume",selected.vol],["Market Cap",selected.mcap]].map(([k,v])=>(

@@ -82,6 +82,55 @@ export function AdminPanel({ config, setConfig, news, setNews, users, setUsers, 
             <div style={{color:BASE_T.text1,fontSize:16,fontWeight:700,marginBottom:4}}>Design & Appearance</div>
             <div style={{color:BASE_T.text4,fontSize:13,marginBottom:14}}>Logo, colors, typography, and component styles</div>
 
+            {/* LIVE PREVIEW */}
+            <div style={{marginBottom: 24}}>
+              <div style={{color:BASE_T.text4,fontSize:12,marginBottom:8,fontWeight:600,textTransform:"uppercase",letterSpacing:1}}>Live App Preview</div>
+              <div style={{
+                background: T.bg || BASE_T.bg,
+                borderRadius: 24,
+                border: `6px solid ${BASE_T.border}`,
+                overflow: "hidden",
+                boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
+                fontFamily: T.fontFamily || BASE_T.font,
+                color: BASE_T.text1,
+                position: "relative",
+              }}>
+                {/* Header */}
+                <div style={{ padding: "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: `1px solid ${BASE_T.border}` }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <div style={{ width: 32, height: 32, background: T.accent, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+                      {logoPreview ? <img src={logoPreview} alt="logo" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span style={{ color: "#fff", fontWeight: 900, fontSize: 12 }}>{config.logoText || "OKX"}</span>}
+                    </div>
+                    <span style={{ fontWeight: 700, fontSize: 16 }}>{config.appName || "OKX"}</span>
+                  </div>
+                  <div style={{ width: 32, height: 32, borderRadius: "50%", background: T.accent2, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14 }}>👤</div>
+                </div>
+
+                {/* Body */}
+                <div style={{ padding: 20 }}>
+                  <div style={{ color: BASE_T.text3, fontSize: 13, marginBottom: 4 }}>Total Balance</div>
+                  <div style={{ fontSize: 28, fontWeight: 800, marginBottom: 20 }}>$12,345.67</div>
+                  
+                  <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
+                    <button style={{ flex: 1, background: T.accent, color: "#fff", border: "none", borderRadius: T.btnRadius, padding: "12px", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: T.fontFamily }}>Deposit</button>
+                    <button style={{ flex: 1, background: "transparent", color: T.accent, border: `1.5px solid ${T.accent}`, borderRadius: T.btnRadius, padding: "12px", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: T.fontFamily }}>Withdraw</button>
+                  </div>
+
+                  <div style={{ background: T.cardBg || "#fff", borderRadius: T.cardRadius, padding: 16, boxShadow: BASE_T.shadow }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <div style={{ width: 24, height: 24, borderRadius: "50%", background: "#F7931A", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 12, fontWeight: "bold" }}>₿</div>
+                        <span style={{ fontWeight: 700 }}>BTC/USDT</span>
+                      </div>
+                      <span style={{ color: BASE_T.profit, fontWeight: 600, background: `${BASE_T.profit}15`, padding: "4px 8px", borderRadius: 6, fontSize: 12 }}>+2.45%</span>
+                    </div>
+                    <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>$64,230.00</div>
+                    <div style={{ color: BASE_T.text3, fontSize: 13 }}>Vol 1.2B</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* LOGO UPLOAD */}
             <Card T={T}>
               <div style={{fontWeight:700,color:BASE_T.text1,fontSize:14,marginBottom:12}}>Logo</div>
@@ -103,17 +152,6 @@ export function AdminPanel({ config, setConfig, news, setNews, users, setUsers, 
               {inp(config.logoText, (v: string)=>setConfig({...config,logoText:v}))}
               {lbl("App Name")}
               {inp(config.appName, (v: string)=>setConfig({...config,appName:v}))}
-
-              {/* PREVIEW */}
-              <div style={{marginTop:8}}>
-                <div style={{color:BASE_T.text4,fontSize:12,marginBottom:8,fontWeight:500}}>Preview</div>
-                <div style={{background:BASE_T.surface,borderRadius:12,padding:"14px 16px",display:"flex",alignItems:"center",gap:10}}>
-                  <div style={{width:36,height:36,background:T.accent,borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden"}}>
-                    {logoPreview?<img src={logoPreview} alt="logo" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span style={{color:"#fff",fontWeight:900,fontSize:13}}>{config.logoText||"OKX"}</span>}
-                  </div>
-                  <span style={{color:BASE_T.text1,fontWeight:700,fontSize:18,fontFamily:T.fontFamily}}>{config.appName||"OKX"}</span>
-                </div>
-              </div>
             </Card>
 
             {/* COLORS */}
@@ -129,14 +167,6 @@ export function AdminPanel({ config, setConfig, news, setNews, users, setUsers, 
                   </div>
                 </div>
               ))}
-              {/* COLOR PREVIEW */}
-              <div style={{marginTop:8}}>
-                <div style={{color:BASE_T.text4,fontSize:12,marginBottom:8}}>Button Preview</div>
-                <div style={{display:"flex",gap:8}}>
-                  <button style={{flex:1,background:T.accent,border:"none",borderRadius:T.btnRadius,padding:"10px",color:"#fff",fontSize:13,fontWeight:600,cursor:"pointer"}}>Primary</button>
-                  <button style={{flex:1,background:"transparent",border:`1.5px solid ${T.accent2}`,borderRadius:T.btnRadius,padding:"10px",color:T.accent2,fontSize:13,fontWeight:600,cursor:"pointer"}}>Secondary</button>
-                </div>
-              </div>
             </Card>
 
             {/* TYPOGRAPHY */}
@@ -175,19 +205,6 @@ export function AdminPanel({ config, setConfig, news, setNews, users, setUsers, 
                       {r.label}
                     </div>
                   ))}
-                </div>
-              </div>
-              {/* Full design preview */}
-              <div style={{marginTop:12,background:T.bg||BASE_T.bg,borderRadius:14,padding:16,border:`1px solid ${BASE_T.border}`}}>
-                <div style={{color:BASE_T.text4,fontSize:11,marginBottom:10,fontWeight:500}}>LIVE PREVIEW</div>
-                <div style={{background:T.cardBg||"#fff",borderRadius:T.cardRadius,padding:14,marginBottom:10,boxShadow:BASE_T.shadow}}>
-                  <div style={{color:BASE_T.text1,fontSize:15,fontWeight:700,fontFamily:T.fontFamily,marginBottom:4}}>Sample Card</div>
-                  <div style={{color:BASE_T.text4,fontSize:13,fontFamily:T.fontFamily,marginBottom:10}}>Card with {T.cardRadius} radius</div>
-                  <div style={{display:"flex",gap:8}}>
-                    <button style={{flex:1,background:T.accent,border:"none",borderRadius:T.btnRadius,padding:"9px",color:"#fff",fontSize:13,fontWeight:700,fontFamily:T.fontFamily,cursor:"pointer"}}>Primary</button>
-                    <button style={{flex:1,background:T.accent2,border:"none",borderRadius:T.btnRadius,padding:"9px",color:"#fff",fontSize:13,fontWeight:700,fontFamily:T.fontFamily,cursor:"pointer"}}>Secondary</button>
-                    <button style={{flex:1,background:"transparent",border:`1.5px solid ${BASE_T.border}`,borderRadius:T.btnRadius,padding:"9px",color:BASE_T.text2,fontSize:13,fontFamily:T.fontFamily,cursor:"pointer"}}>Outline</button>
-                  </div>
                 </div>
               </div>
             </Card>
